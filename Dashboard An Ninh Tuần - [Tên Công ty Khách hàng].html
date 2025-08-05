@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)https://anhtuan2909.github.io/soc_weekly_report/ -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard An Ninh Tuần - [Tên Công ty Khách hàng]</title>
+    <script src="./Dashboard An Ninh Tuần - [Tên Công ty Khách hàng]_files/saved_resource"></script>
+    <script src="./Dashboard An Ninh Tuần - [Tên Công ty Khách hàng]_files/chart.js.download"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Dashboard An Ninh Tuần - [Tên Công ty Khách hàng]_files/css2" rel="stylesheet">
+    <!-- Chosen Palette: Analyst's Desk (Light gray/beige background, dark text, muted blue/teal primary, with yellow/orange/red for risk levels) -->
+    <!-- Application Structure Plan: A single-page dashboard with top navigation. Added a new "Vulnerability Management" section with a donut chart and details table. The flow is now: Summary -> Threat Analysis -> Agent Status -> Vulnerability Management -> Proactive Activities -> Recommendations. This provides a complete 360-degree security overview. -->
+    <!-- Visualization & Content Choices: Executive Summary -> Stat Cards. Alert Trends -> Line Chart. MITRE Tactics -> Interactive Bar Chart. Agent Status -> Stat cards & table. Vulnerabilities -> Donut chart for distribution, stat cards for KPIs, and a table for critical findings. Incident Details -> Accordion/Cards. Proactive Work -> Styled Cards. Threat Intel -> Cards. Recommendations -> Trackable Table. This avoids SVG/Mermaid and uses interactivity to connect data points, improving on the static report. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .donut-chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin: auto;
+            height: 300px;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #0d9488;
+            border-bottom-color: #0d9488;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.sticky{position:sticky}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:0.5rem}.mt-12{margin-top:3rem}.mt-8{margin-top:2rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-96{height:24rem}.w-full{width:100%}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-4{gap:1rem}.space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.border-t{border-top-width:1px}.border-b{border-bottom-width:1px}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-1{grid-column:span 1 / span 1}.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:p-8{padding:2rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-teal-600">SOC</span>
+                    <span class="ml-2 text-xl font-semibold text-gray-700">Dashboard An Ninh</span>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="https://anhtuan2909.github.io/soc_weekly_report/#summary" class="nav-link active font-medium text-gray-600 text-sm">Tổng Quan</a>
+                    <a href="https://anhtuan2909.github.io/soc_weekly_report/#analysis" class="nav-link font-medium text-gray-600 text-sm">Phân Tích Đe Dọa</a>
+                    <a href="https://anhtuan2909.github.io/soc_weekly_report/#agents" class="nav-link font-medium text-gray-600 text-sm">Trạng Thái Agent</a>
+                    <a href="https://anhtuan2909.github.io/soc_weekly_report/#vulnerabilities" class="nav-link font-medium text-gray-600 text-sm">Quản Lý Lỗ Hổng</a>
+                    <a href="https://anhtuan2909.github.io/soc_weekly_report/#proactive" class="nav-link font-medium text-gray-600 text-sm">Hoạt Động Chủ Động</a>
+                    <a href="https://anhtuan2909.github.io/soc_weekly_report/#recommendations" class="nav-link font-medium text-gray-600 text-sm">Khuyến Nghị</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Section 1: Summary -->
+        <section id="summary" class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-bold text-gray-800">Báo Cáo An Ninh Tuần 31</h1>
+                <span class="text-sm font-medium text-gray-500">28/07/2025 - 01/08/2025</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="card p-6 flex flex-col justify-between">
+                    <h3 class="font-semibold text-gray-500">Mức Độ Rủi Ro</h3>
+                    <p class="text-4xl font-bold text-amber-500">TRUNG BÌNH</p>
+                </div>
+                <div class="card p-6 flex flex-col justify-between">
+                    <h3 class="font-semibold text-gray-500">Sự Cố Đã Xử Lý</h3>
+                    <p class="text-4xl font-bold text-red-600">05</p>
+                </div>
+                <div class="card p-6 flex flex-col justify-between">
+                    <h3 class="font-semibold text-gray-500">Lỗ Hổng Nghiêm Trọng</h3>
+                    <p class="text-4xl font-bold text-purple-600">02</p>
+                </div>
+                <div class="card p-6 flex flex-col justify-between">
+                    <h3 class="font-semibold text-gray-500">Năng Lực Phòng Thủ Mới</h3>
+                    <p class="text-4xl font-bold text-teal-600">03</p>
+                </div>
+            </div>
+
+            <div class="card p-6">
+                 <h2 class="text-xl font-bold mb-4">Xu Hướng Cảnh Báo Trong Tuần</h2>
+                 <p class="text-sm text-gray-600 mb-4">Biểu đồ thể hiện tổng số sự kiện an ninh được ghi nhận mỗi ngày, giúp nhận diện các thời điểm hoạt động bất thường. Tuần này ghi nhận đỉnh điểm vào Thứ Năm, chủ yếu do các hoạt động dò quét tự động.</p>
+                <div class="chart-container">
+                    <canvas id="trendChart" width="1424" height="350" style="display: block; box-sizing: border-box; height: 350px; width: 1424px;"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Threat Analysis -->
+        <section id="analysis" class="mb-12">
+            <h2 class="text-2xl font-bold mb-2">Phân Tích Mối Đe Dọa</h2>
+            <p class="text-gray-600 mb-6">Phần này trực quan hóa các loại hình tấn công theo khung MITRE ATT&amp;CK® và phân tích sâu các sự cố nổi bật. Nhấp vào một chiến thuật trên biểu đồ để lọc danh sách sự cố tương ứng.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2 card p-6">
+                    <h3 class="text-xl font-bold mb-4">Phân Loại Cảnh Báo (MITRE ATT&amp;CK®)</h3>
+                    <div class="chart-container h-96">
+                        <canvas id="mitreChart" width="521" height="384" style="display: block; box-sizing: border-box; height: 384px; width: 521px;"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-3">
+                    <h3 class="text-xl font-bold mb-4">Chi Tiết Sự Cố Nổi Bật</h3>
+                    <div id="incident-list" class="space-y-4"><div class="card">
+                        <details class="p-6 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold">
+                                <span>Tấn công dò mật khẩu dịch vụ RDP</span>
+                                <span class="text-sm font-bold text-red-600">CAO</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-gray-700 space-y-3">
+                                <p><strong class="font-semibold text-gray-900">Tóm tắt:</strong> Hệ thống ghi nhận &gt;500 nỗ lực đăng nhập thất bại trong vòng 1 giờ vào tài khoản `administrator` trên máy chủ `Server-DC01`.</p>
+                                <p><strong class="font-semibold text-gray-900">MITRE ATT&amp;CK®:</strong> Credential Access (T1110 - Brute Force)</p>
+                                <p><strong class="font-semibold text-gray-900">Chỉ số xâm phạm (IOCs):</strong> <code class="bg-gray-100 p-1 rounded text-xs">IP: 198.51.100.10, ...</code></p>
+                                <p><strong class="font-semibold text-gray-900">Hành động xử lý:</strong> IP tấn công đã bị chặn. Điều tra xác nhận không có xâm nhập thành công. Khuyến nghị kích hoạt Account Lockout.</p>
+                                <div class="pt-2"><span class="text-xs font-bold py-1 px-2 rounded-full bg-teal-100 text-teal-800">Đã xử lý</span></div>
+                            </div>
+                        </details>
+                    </div><div class="card">
+                        <details class="p-6 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold">
+                                <span>Dò quét lỗ hổng máy chủ Web</span>
+                                <span class="text-sm font-bold text-amber-500">TRUNG BÌNH</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-gray-700 space-y-3">
+                                <p><strong class="font-semibold text-gray-900">Tóm tắt:</strong> Phát hiện hoạt động dò quét cổng và dịch vụ trên máy chủ Web chính từ một địa chỉ IP không xác định.</p>
+                                <p><strong class="font-semibold text-gray-900">MITRE ATT&amp;CK®:</strong> Active Scanning (T1595)</p>
+                                <p><strong class="font-semibold text-gray-900">Chỉ số xâm phạm (IOCs):</strong> <code class="bg-gray-100 p-1 rounded text-xs">IP: 203.0.113.55</code></p>
+                                <p><strong class="font-semibold text-gray-900">Hành động xử lý:</strong> IP đã được chặn. Rà soát log không thấy dấu hiệu bất thường khác.</p>
+                                <div class="pt-2"><span class="text-xs font-bold py-1 px-2 rounded-full bg-teal-100 text-teal-800">Đã xử lý</span></div>
+                            </div>
+                        </details>
+                    </div><div class="card">
+                        <details class="p-6 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold">
+                                <span>Thực thi mã lệnh PowerShell đáng ngờ</span>
+                                <span class="text-sm font-bold text-amber-500">TRUNG BÌNH</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-gray-700 space-y-3">
+                                <p><strong class="font-semibold text-gray-900">Tóm tắt:</strong> Phát hiện một lệnh PowerShell được mã hóa base64 thực thi trên máy của người dùng `user.test`.</p>
+                                <p><strong class="font-semibold text-gray-900">MITRE ATT&amp;CK®:</strong> Command and Scripting Interpreter (T1059.001)</p>
+                                <p><strong class="font-semibold text-gray-900">Chỉ số xâm phạm (IOCs):</strong> <code class="bg-gray-100 p-1 rounded text-xs">user.test, powershell.exe -enc ...</code></p>
+                                <p><strong class="font-semibold text-gray-900">Hành động xử lý:</strong> Đã cô lập máy trạm. Phân tích cho thấy đây là script quản trị hợp lệ nhưng cần cập nhật. Không có dấu hiệu mã độc.</p>
+                                <div class="pt-2"><span class="text-xs font-bold py-1 px-2 rounded-full bg-teal-100 text-teal-800">Đã xử lý</span></div>
+                            </div>
+                        </details>
+                    </div><div class="card">
+                        <details class="p-6 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold">
+                                <span>Vô hiệu hóa log an ninh</span>
+                                <span class="text-sm font-bold text-red-600">CAO</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-gray-700 space-y-3">
+                                <p><strong class="font-semibold text-gray-900">Tóm tắt:</strong> Ghi nhận hành vi xóa log Security trên máy chủ Domain Controller `Server-DC01` bằng tài khoản quản trị.</p>
+                                <p><strong class="font-semibold text-gray-900">MITRE ATT&amp;CK®:</strong> Indicator Removal on Host: Clear Windows Event Logs (T1070.001)</p>
+                                <p><strong class="font-semibold text-gray-900">Chỉ số xâm phạm (IOCs):</strong> <code class="bg-gray-100 p-1 rounded text-xs">Event ID 1102, user: Administrator</code></p>
+                                <p><strong class="font-semibold text-gray-900">Hành động xử lý:</strong> Thông báo ngay lập tức cho khách hàng. Rà soát toàn bộ hoạt động của tài khoản Administrator trong 24h qua. Khuyến nghị rà soát lại quyền quản trị.</p>
+                                <div class="pt-2"><span class="text-xs font-bold py-1 px-2 rounded-full bg-teal-100 text-teal-800">Đang điều tra</span></div>
+                            </div>
+                        </details>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Agent Status -->
+        <section id="agents" class="mb-12">
+            <h2 class="text-2xl font-bold mb-2">Trạng Thái Agent &amp; Cảnh Báo Endpoint</h2>
+            <p class="text-gray-600 mb-6">Giám sát trên từng thiết bị đầu cuối là lớp phòng thủ quan trọng. Phần này tổng hợp tình trạng hoạt động của các agent và các cảnh báo nổi bật nhất được ghi nhận trực tiếp từ máy chủ và máy trạm.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 space-y-6">
+                    <h3 class="text-xl font-bold">Tình Trạng Agent</h3>
+                    <div id="agent-status-cards" class="space-y-4">
+                <div class="card p-4 flex justify-between items-center">
+                    <span class="font-semibold text-gray-600">Tổng số Agent</span>
+                    <span class="text-2xl font-bold text-gray-800">100</span>
+                </div>
+                <div class="card p-4 flex justify-between items-center">
+                    <span class="font-semibold text-teal-600">Đang hoạt động</span>
+                    <span class="text-2xl font-bold text-teal-600">98</span>
+                </div>
+                <div class="card p-4 flex justify-between items-center">
+                    <span class="font-semibold text-red-600">Mất kết nối</span>
+                    <span class="text-2xl font-bold text-red-600">2</span>
+                </div>
+            </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4">Top 5 Cảnh Báo Nổi Bật Từ Agent</h3>
+                    <div class="card overflow-hidden">
+                        <table class="w-full text-sm text-left">
+                             <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Mã Cảnh Báo</th>
+                                    <th scope="col" class="px-6 py-3">Mô Tả</th>
+                                    <th scope="col" class="px-6 py-3 text-right">Số Lượng</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agent-alerts-table-body">
+                                <!-- Agent alerts will be rendered here by JS -->
+                            <tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-mono text-xs">5710</td>
+                    <td class="px-6 py-4">Phát hiện nhiều lần đăng nhập thất bại (Brute-force)</td>
+                    <td class="px-6 py-4 text-right font-semibold">150</td>
+                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-mono text-xs">5501</td>
+                    <td class="px-6 py-4">Tài khoản người dùng đã bị khóa</td>
+                    <td class="px-6 py-4 text-right font-semibold">45</td>
+                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-mono text-xs">5303</td>
+                    <td class="px-6 py-4">Phát hiện phần mềm không được cấp phép</td>
+                    <td class="px-6 py-4 text-right font-semibold">12</td>
+                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-mono text-xs">2051</td>
+                    <td class="px-6 py-4">Phát hiện tiến trình mới có độ ưu tiên cao</td>
+                    <td class="px-6 py-4 text-right font-semibold">8</td>
+                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-mono text-xs">6020</td>
+                    <td class="px-6 py-4">Phát hiện hành vi xóa log hệ thống</td>
+                    <td class="px-6 py-4 text-right font-semibold">5</td>
+                </tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Vulnerability Management -->
+        <section id="vulnerabilities" class="mb-12">
+            <h2 class="text-2xl font-bold mb-2">Quản Lý Lỗ Hổng &amp; Điểm Yếu</h2>
+            <p class="text-gray-600 mb-6">Phần này tổng hợp kết quả từ các hoạt động quét lỗ hổng định kỳ, giúp nhận diện và ưu tiên xử lý các điểm yếu bảo mật trước khi chúng bị kẻ tấn công khai thác.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <div class="lg:col-span-1 card p-6">
+                    <h3 class="text-xl font-bold mb-4 text-center">Phân Bố Lỗ Hổng</h3>
+                    <div class="donut-chart-container">
+                        <canvas id="vulnChart" width="300" height="300" style="display: block; box-sizing: border-box; height: 300px; width: 300px;"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-4">
+                     <h3 class="text-xl font-bold">Thống Kê Chính</h3>
+                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="card p-4 text-center">
+                            <p class="text-3xl font-bold text-blue-600" id="total-vulns">75</p>
+                            <p class="text-sm font-semibold text-gray-500">Tổng Lỗ Hổng</p>
+                        </div>
+                         <div class="card p-4 text-center">
+                            <p class="text-3xl font-bold text-amber-600" id="new-vulns">15</p>
+                            <p class="text-sm font-semibold text-gray-500">Lỗ Hổng Mới (Tuần)</p>
+                        </div>
+                         <div class="card p-4 text-center">
+                            <p class="text-3xl font-bold text-red-600" id="critical-vulns">2</p>
+                            <p class="text-sm font-semibold text-gray-500">Lỗ Hổng Nghiêm Trọng</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Các Lỗ Hổng Nghiêm Trọng Cần Ưu Tiên</h3>
+            <div class="card overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Mã Lỗ Hổng (CVE)</th>
+                            <th scope="col" class="px-6 py-3">Mô Tả</th>
+                            <th scope="col" class="px-6 py-3">Mức Độ</th>
+                            <th scope="col" class="px-6 py-3">Tài Sản Ảnh Hưởng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vuln-table-body">
+                        <!-- Vulnerabilities will be rendered here by JS -->
+                    <tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-semibold text-gray-900">CVE-2025-1234</td>
+                    <td class="px-6 py-4">Lỗ hổng thực thi mã từ xa trong Apache Struts</td>
+                    <td class="px-6 py-4 font-bold text-red-600">Nghiêm trọng</td>
+                    <td class="px-6 py-4 font-mono text-xs">Web-Server-01 (10.0.1.5)</td>
+                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-semibold text-gray-900">CVE-2025-5678</td>
+                    <td class="px-6 py-4">Lỗ hổng leo thang đặc quyền trong Kernel Linux</td>
+                    <td class="px-6 py-4 font-bold text-red-600">Nghiêm trọng</td>
+                    <td class="px-6 py-4 font-mono text-xs">DB-Server-02 (10.0.2.10)</td>
+                </tr><tr class="bg-white border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 font-semibold text-gray-900">CVE-2025-2468</td>
+                    <td class="px-6 py-4">Lỗ hổng SQL Injection trong ứng dụng nội bộ</td>
+                    <td class="px-6 py-4 font-bold text-orange-500">Cao</td>
+                    <td class="px-6 py-4 font-mono text-xs">App-Server-01 (10.0.1.8)</td>
+                </tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 5: Proactive Hunting & Improvement -->
+        <section id="proactive" class="mb-12">
+            <h2 class="text-2xl font-bold mb-2">Hoạt Động Chủ Động: Săn Lùng, Tình Báo &amp; Cải Tiến</h2>
+             <p class="text-gray-600 mb-6">Đây là những hoạt động cốt lõi thể hiện giá trị của dịch vụ SOC: không chỉ phản ứng mà còn chủ động tìm kiếm, phân tích và củng cố hệ thống phòng thủ liên tục.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4">Săn Lùng Mối Đe Dọa (Threat Hunting)</h3>
+                    <div id="hunting-list" class="space-y-4">
+                        <!-- Hunting campaigns will be rendered here by JS -->
+                    <div class="card p-6">
+                    <h4 class="font-bold text-teal-700">Săn lùng dấu hiệu của nhóm tấn công [APT-C-35]</h4>
+                    <p class="mt-2 text-sm text-gray-600"><strong class="font-semibold">Giả thuyết:</strong> Kẻ tấn công có thể đã xâm nhập và đang sử dụng các câu lệnh PowerShell mã hóa để lẩn tránh sự phát hiện.</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong class="font-semibold">Kết quả:</strong> Không phát hiện dấu hiệu xâm nhập. Tuy nhiên, đã phát hiện một kịch bản quản trị cũ cần được cập nhật, giúp cải thiện an ninh hệ thống.</p>
+                </div><div class="card p-6">
+                    <h4 class="font-bold text-teal-700">Săn lùng các kết nối C&amp;C bất thường</h4>
+                    <p class="mt-2 text-sm text-gray-600"><strong class="font-semibold">Giả thuyết:</strong> Một máy trạm trong hệ thống có thể đã bị nhiễm mã độc và đang cố gắng kết nối ra ngoài tới máy chủ điều khiển (C&amp;C).</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong class="font-semibold">Kết quả:</strong> Phát hiện máy trạm `PC-KETOAN-03` có kết nối tới một địa chỉ IP đáng ngờ. Máy trạm đã được cô lập để điều tra sâu hơn.</p>
+                </div></div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Thông Tin Tình Báo An Ninh</h3>
+                    <div id="threat-intel-list" class="space-y-4">
+                         <!-- Threat Intel will be rendered here by JS -->
+                    <div class="card p-4">
+                    <p class="font-semibold text-sm text-red-600">Lỗ hổng mới: CVE-2025-XXXX</p>
+                    <p class="text-sm text-gray-600 mt-1">Lỗ hổng thực thi mã từ xa trong dịch vụ [Tên dịch vụ/phần mềm]. Đội ngũ SOC đã rà soát và xác nhận hệ thống của Quý khách **không bị ảnh hưởng**.</p>
+                </div><div class="card p-4">
+                    <p class="font-semibold text-sm text-amber-500">Xu hướng tấn công: Nhóm APT41</p>
+                    <p class="text-sm text-gray-600 mt-1">Ghi nhận sự gia tăng hoạt động của nhóm APT41, nhắm vào các ngành tài chính và công nghệ. Các kỹ thuật chính bao gồm lừa đảo (Phishing) và khai thác lỗ hổng máy chủ Web.</p>
+                </div></div>
+                     <h3 class="text-xl font-bold mb-4 mt-8">Tăng Cường Năng Lực Phòng Thủ</h3>
+                    <div id="improvement-list" class="space-y-4">
+                        <!-- Improvements will be rendered here by JS -->
+                    <div class="card p-4">
+                    <p class="font-semibold text-sm text-teal-800">SOC-RULE-051</p>
+                    <p class="text-sm text-gray-600 mt-1">Phát hiện tạo tác vụ định kỳ (Scheduled Task) từ các tiến trình đáng ngờ (Word, Excel).</p>
+                </div><div class="card p-4">
+                    <p class="font-semibold text-sm text-teal-800">SOC-RULE-052</p>
+                    <p class="text-sm text-gray-600 mt-1">Cảnh báo khi có kết nối ra các địa chỉ IP thuộc mạng lưới TOR.</p>
+                </div><div class="card p-4">
+                    <p class="font-semibold text-sm text-teal-800">SOC-RULE-053</p>
+                    <p class="text-sm text-gray-600 mt-1">Phát hiện hành vi xóa Volume Shadow Copies (thường dùng bởi Ransomware).</p>
+                </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Recommendations -->
+        <section id="recommendations">
+            <h2 class="text-2xl font-bold mb-2">Khuyến Nghị &amp; Lộ Trình Hành Động</h2>
+            <p class="text-gray-600 mb-6">Dưới đây là các đề xuất cụ thể, được sắp xếp theo mức độ ưu tiên và trạng thái, nhằm giúp Quý khách hàng nâng cao trạng thái an ninh một cách hiệu quả.</p>
+            <div class="card overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-500">
+                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Ưu Tiên</th>
+                            <th scope="col" class="px-6 py-3">Lĩnh Vực</th>
+                            <th scope="col" class="px-6 py-3">Khuyến Nghị Chi Tiết</th>
+                            <th scope="col" class="px-6 py-3">Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recommendation-table-body">
+                        <!-- Recommendations will be rendered here by JS -->
+                    <tr class="bg-white border-b">
+                    <td class="px-6 py-4 font-medium"><span class="px-2 py-1 text-xs font-bold rounded-full bg-red-100 text-red-800">CAO</span></td>
+                    <td class="px-6 py-4">Quản lý truy cập</td>
+                    <td class="px-6 py-4">Thực thi chính sách khóa tài khoản (Account Lockout Policy) trên toàn bộ hệ thống Domain Controller.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-teal-100 text-teal-800">Đã hoàn thành</span></td>
+                </tr><tr class="bg-white border-b">
+                    <td class="px-6 py-4 font-medium"><span class="px-2 py-1 text-xs font-bold rounded-full bg-amber-100 text-amber-800">TRUNG BÌNH</span></td>
+                    <td class="px-6 py-4">Quản lý lỗ hổng</td>
+                    <td class="px-6 py-4">Cập nhật bản vá cho lỗ hổng CVE-2025-1234 trên máy chủ Web-Server-01.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-sky-100 text-sky-800">Đang thực hiện</span></td>
+                </tr><tr class="bg-white border-b">
+                    <td class="px-6 py-4 font-medium"><span class="px-2 py-1 text-xs font-bold rounded-full bg-sky-100 text-sky-800">THẤP</span></td>
+                    <td class="px-6 py-4">Giám sát</td>
+                    <td class="px-6 py-4">Bật ghi log PowerShell Script Block trên các máy chủ quan trọng.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">Mới</span></td>
+                </tr></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 py-6 bg-white border-t">
+        <div class="container mx-auto text-center text-sm text-gray-500">
+            <p>© 2025 [Tên Công ty của bạn] - Dịch vụ Giám sát và Phản ứng An ninh (SOC)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const reportData = {
+                trends: {
+                    labels: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+                    data: [150, 180, 200, 250, 450, 220, 190]
+                },
+                mitre: {
+                    labels: ['Reconnaissance', 'Initial Access', 'Execution', 'Defense Evasion'],
+                    data: [85, 45, 12, 8]
+                },
+                agents: {
+                    status: {
+                        active: 98,
+                        disconnected: 2,
+                        total: 100
+                    },
+                    topAlerts: [
+                        { id: '5710', description: 'Phát hiện nhiều lần đăng nhập thất bại (Brute-force)', count: 150 },
+                        { id: '5501', description: 'Tài khoản người dùng đã bị khóa', count: 45 },
+                        { id: '5303', description: 'Phát hiện phần mềm không được cấp phép', count: 12 },
+                        { id: '2051', description: 'Phát hiện tiến trình mới có độ ưu tiên cao', count: 8 },
+                        { id: '6020', description: 'Phát hiện hành vi xóa log hệ thống', count: 5 }
+                    ]
+                },
+                vulnerabilities: {
+                    distribution: {
+                        labels: ['Nghiêm trọng', 'Cao', 'Trung bình', 'Thấp'],
+                        data: [2, 8, 25, 40]
+                    },
+                    stats: {
+                        total: 75,
+                        newThisWeek: 15,
+                        critical: 2
+                    },
+                    topVulnerabilities: [
+                        { cve: 'CVE-2025-1234', description: 'Lỗ hổng thực thi mã từ xa trong Apache Struts', severity: 'Nghiêm trọng', severityClass: 'text-red-600', assets: 'Web-Server-01 (10.0.1.5)'},
+                        { cve: 'CVE-2025-5678', description: 'Lỗ hổng leo thang đặc quyền trong Kernel Linux', severity: 'Nghiêm trọng', severityClass: 'text-red-600', assets: 'DB-Server-02 (10.0.2.10)'},
+                        { cve: 'CVE-2025-2468', description: 'Lỗ hổng SQL Injection trong ứng dụng nội bộ', severity: 'Cao', severityClass: 'text-orange-500', assets: 'App-Server-01 (10.0.1.8)'}
+                    ]
+                },
+                incidents: [
+                    {
+                        id: 'INC-20250731-002',
+                        title: 'Tấn công dò mật khẩu dịch vụ RDP',
+                        level: 'CAO',
+                        levelColor: 'text-red-600',
+                        tactic: 'Initial Access',
+                        summary: 'Hệ thống ghi nhận >500 nỗ lực đăng nhập thất bại trong vòng 1 giờ vào tài khoản `administrator` trên máy chủ `Server-DC01`.',
+                        mitreTactic: 'Credential Access (T1110 - Brute Force)',
+                        iocs: 'IP: 198.51.100.10, ...',
+                        actions: 'IP tấn công đã bị chặn. Điều tra xác nhận không có xâm nhập thành công. Khuyến nghị kích hoạt Account Lockout.',
+                        status: 'Đã xử lý'
+                    },
+                    {
+                        id: 'INC-20250729-001',
+                        title: 'Dò quét lỗ hổng máy chủ Web',
+                        level: 'TRUNG BÌNH',
+                        levelColor: 'text-amber-500',
+                        tactic: 'Reconnaissance',
+                        summary: 'Phát hiện hoạt động dò quét cổng và dịch vụ trên máy chủ Web chính từ một địa chỉ IP không xác định.',
+                        mitreTactic: 'Active Scanning (T1595)',
+                        iocs: 'IP: 203.0.113.55',
+                        actions: 'IP đã được chặn. Rà soát log không thấy dấu hiệu bất thường khác.',
+                        status: 'Đã xử lý'
+                    },
+                     {
+                        id: 'INC-20250801-001',
+                        title: 'Thực thi mã lệnh PowerShell đáng ngờ',
+                        level: 'TRUNG BÌNH',
+                        levelColor: 'text-amber-500',
+                        tactic: 'Execution',
+                        summary: 'Phát hiện một lệnh PowerShell được mã hóa base64 thực thi trên máy của người dùng `user.test`.',
+                        mitreTactic: 'Command and Scripting Interpreter (T1059.001)',
+                        iocs: 'user.test, powershell.exe -enc ...',
+                        actions: 'Đã cô lập máy trạm. Phân tích cho thấy đây là script quản trị hợp lệ nhưng cần cập nhật. Không có dấu hiệu mã độc.',
+                        status: 'Đã xử lý'
+                    },
+                    {
+                        id: 'INC-20250801-002',
+                        title: 'Vô hiệu hóa log an ninh',
+                        level: 'CAO',
+                        levelColor: 'text-red-600',
+                        tactic: 'Defense Evasion',
+                        summary: 'Ghi nhận hành vi xóa log Security trên máy chủ Domain Controller `Server-DC01` bằng tài khoản quản trị.',
+                        mitreTactic: 'Indicator Removal on Host: Clear Windows Event Logs (T1070.001)',
+                        iocs: 'Event ID 1102, user: Administrator',
+                        actions: 'Thông báo ngay lập tức cho khách hàng. Rà soát toàn bộ hoạt động của tài khoản Administrator trong 24h qua. Khuyến nghị rà soát lại quyền quản trị.',
+                        status: 'Đang điều tra'
+                    }
+                ],
+                hunting: [
+                    {
+                        title: 'Săn lùng dấu hiệu của nhóm tấn công [APT-C-35]',
+                        hypothesis: 'Kẻ tấn công có thể đã xâm nhập và đang sử dụng các câu lệnh PowerShell mã hóa để lẩn tránh sự phát hiện.',
+                        result: 'Không phát hiện dấu hiệu xâm nhập. Tuy nhiên, đã phát hiện một kịch bản quản trị cũ cần được cập nhật, giúp cải thiện an ninh hệ thống.'
+                    },
+                    {
+                        title: 'Săn lùng các kết nối C&C bất thường',
+                        hypothesis: 'Một máy trạm trong hệ thống có thể đã bị nhiễm mã độc và đang cố gắng kết nối ra ngoài tới máy chủ điều khiển (C&C).',
+                        result: 'Phát hiện máy trạm `PC-KETOAN-03` có kết nối tới một địa chỉ IP đáng ngờ. Máy trạm đã được cô lập để điều tra sâu hơn.'
+                    }
+                ],
+                threatIntel: [
+                    {
+                        type: 'Lỗ hổng mới',
+                        title: 'CVE-2025-XXXX',
+                        description: 'Lỗ hổng thực thi mã từ xa trong dịch vụ [Tên dịch vụ/phần mềm]. Đội ngũ SOC đã rà soát và xác nhận hệ thống của Quý khách **không bị ảnh hưởng**.',
+                        level: 'CAO',
+                        levelClass: 'text-red-600'
+                    },
+                    {
+                        type: 'Xu hướng tấn công',
+                        title: 'Nhóm APT41',
+                        description: 'Ghi nhận sự gia tăng hoạt động của nhóm APT41, nhắm vào các ngành tài chính và công nghệ. Các kỹ thuật chính bao gồm lừa đảo (Phishing) và khai thác lỗ hổng máy chủ Web.',
+                        level: 'TRUNG BÌNH',
+                        levelClass: 'text-amber-500'
+                    }
+                ],
+                improvements: [
+                    { id: 'SOC-RULE-051', description: 'Phát hiện tạo tác vụ định kỳ (Scheduled Task) từ các tiến trình đáng ngờ (Word, Excel).' },
+                    { id: 'SOC-RULE-052', description: 'Cảnh báo khi có kết nối ra các địa chỉ IP thuộc mạng lưới TOR.' },
+                    { id: 'SOC-RULE-053', description: 'Phát hiện hành vi xóa Volume Shadow Copies (thường dùng bởi Ransomware).' }
+                ],
+                recommendations: [
+                    { priority: 'CAO', priorityClass: 'bg-red-100 text-red-800', area: 'Quản lý truy cập', detail: 'Thực thi chính sách khóa tài khoản (Account Lockout Policy) trên toàn bộ hệ thống Domain Controller.', status: 'Đã hoàn thành', statusClass: 'bg-teal-100 text-teal-800' },
+                    { priority: 'TRUNG BÌNH', priorityClass: 'bg-amber-100 text-amber-800', area: 'Quản lý lỗ hổng', detail: 'Cập nhật bản vá cho lỗ hổng CVE-2025-1234 trên máy chủ Web-Server-01.', status: 'Đang thực hiện', statusClass: 'bg-sky-100 text-sky-800' },
+                    { priority: 'THẤP', priorityClass: 'bg-sky-100 text-sky-800', area: 'Giám sát', detail: 'Bật ghi log PowerShell Script Block trên các máy chủ quan trọng.', status: 'Mới', statusClass: 'bg-gray-100 text-gray-800' }
+                ]
+            };
+
+            // Render Trend Chart
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: reportData.trends.labels,
+                    datasets: [{
+                        label: 'Số Sự Kiện An Ninh',
+                        data: reportData.trends.data,
+                        borderColor: '#0d9488',
+                        backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+
+            // Render MITRE Chart
+            const mitreCtx = document.getElementById('mitreChart').getContext('2d');
+            const mitreChart = new Chart(mitreCtx, {
+                type: 'bar',
+                data: {
+                    labels: reportData.mitre.labels,
+                    datasets: [{
+                        label: 'Số Lượng Cảnh Báo',
+                        data: reportData.mitre.data,
+                        backgroundColor: ['#3b82f6', '#f97316', '#ef4444', '#8b5cf6'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const tactic = mitreChart.data.labels[elements[0].index];
+                            renderIncidents(tactic);
+                        }
+                    }
+                }
+            });
+
+            // Render Agent Status Cards
+            const agentStatusCards = document.getElementById('agent-status-cards');
+            const agentStatusData = reportData.agents.status;
+            agentStatusCards.innerHTML = `
+                <div class="card p-4 flex justify-between items-center">
+                    <span class="font-semibold text-gray-600">Tổng số Agent</span>
+                    <span class="text-2xl font-bold text-gray-800">${agentStatusData.total}</span>
+                </div>
+                <div class="card p-4 flex justify-between items-center">
+                    <span class="font-semibold text-teal-600">Đang hoạt động</span>
+                    <span class="text-2xl font-bold text-teal-600">${agentStatusData.active}</span>
+                </div>
+                <div class="card p-4 flex justify-between items-center">
+                    <span class="font-semibold text-red-600">Mất kết nối</span>
+                    <span class="text-2xl font-bold text-red-600">${agentStatusData.disconnected}</span>
+                </div>
+            `;
+
+            // Render Agent Alerts Table
+            const agentAlertsTableBody = document.getElementById('agent-alerts-table-body');
+            reportData.agents.topAlerts.forEach(alert => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-mono text-xs">${alert.id}</td>
+                    <td class="px-6 py-4">${alert.description}</td>
+                    <td class="px-6 py-4 text-right font-semibold">${alert.count}</td>
+                `;
+                agentAlertsTableBody.appendChild(row);
+            });
+
+            // Render Vulnerability Section
+            const vulnCtx = document.getElementById('vulnChart').getContext('2d');
+            new Chart(vulnCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: reportData.vulnerabilities.distribution.labels,
+                    datasets: [{
+                        label: 'Phân Bố Lỗ Hổng',
+                        data: reportData.vulnerabilities.distribution.data,
+                        backgroundColor: ['#dc2626', '#f97316', '#f59e0b', '#3b82f6'],
+                        borderColor: '#ffffff',
+                        borderWidth: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+            document.getElementById('total-vulns').innerText = reportData.vulnerabilities.stats.total;
+            document.getElementById('new-vulns').innerText = reportData.vulnerabilities.stats.newThisWeek;
+            document.getElementById('critical-vulns').innerText = reportData.vulnerabilities.stats.critical;
+
+            const vulnTableBody = document.getElementById('vuln-table-body');
+            reportData.vulnerabilities.topVulnerabilities.forEach(vuln => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-semibold text-gray-900">${vuln.cve}</td>
+                    <td class="px-6 py-4">${vuln.description}</td>
+                    <td class="px-6 py-4 font-bold ${vuln.severityClass}">${vuln.severity}</td>
+                    <td class="px-6 py-4 font-mono text-xs">${vuln.assets}</td>
+                `;
+                vulnTableBody.appendChild(row);
+            });
+
+
+            // Render Incidents
+            const incidentList = document.getElementById('incident-list');
+            function renderIncidents(filterTactic = null) {
+                incidentList.innerHTML = '';
+                const filteredIncidents = filterTactic ? reportData.incidents.filter(inc => inc.tactic === filterTactic) : reportData.incidents;
+                
+                if (filteredIncidents.length === 0) {
+                    incidentList.innerHTML = `<div class="card p-6 text-center text-gray-500">Không có sự cố nào cho chiến thuật này.</div>`;
+                    return;
+                }
+
+                filteredIncidents.forEach(inc => {
+                    const incidentEl = document.createElement('div');
+                    incidentEl.className = 'card';
+                    incidentEl.innerHTML = `
+                        <details class="p-6 cursor-pointer">
+                            <summary class="flex justify-between items-center font-semibold">
+                                <span>${inc.title}</span>
+                                <span class="text-sm font-bold ${inc.levelColor}">${inc.level}</span>
+                            </summary>
+                            <div class="mt-4 text-sm text-gray-700 space-y-3">
+                                <p><strong class="font-semibold text-gray-900">Tóm tắt:</strong> ${inc.summary}</p>
+                                <p><strong class="font-semibold text-gray-900">MITRE ATT&CK®:</strong> ${inc.mitreTactic}</p>
+                                <p><strong class="font-semibold text-gray-900">Chỉ số xâm phạm (IOCs):</strong> <code class="bg-gray-100 p-1 rounded text-xs">${inc.iocs}</code></p>
+                                <p><strong class="font-semibold text-gray-900">Hành động xử lý:</strong> ${inc.actions}</p>
+                                <div class="pt-2"><span class="text-xs font-bold py-1 px-2 rounded-full bg-teal-100 text-teal-800">${inc.status}</span></div>
+                            </div>
+                        </details>
+                    `;
+                    incidentList.appendChild(incidentEl);
+                });
+            }
+
+            // Render Hunting Campaigns
+            const huntingList = document.getElementById('hunting-list');
+            reportData.hunting.forEach(hunt => {
+                const huntEl = document.createElement('div');
+                huntEl.className = 'card p-6';
+                huntEl.innerHTML = `
+                    <h4 class="font-bold text-teal-700">${hunt.title}</h4>
+                    <p class="mt-2 text-sm text-gray-600"><strong class="font-semibold">Giả thuyết:</strong> ${hunt.hypothesis}</p>
+                    <p class="mt-2 text-sm text-gray-600"><strong class="font-semibold">Kết quả:</strong> ${hunt.result}</p>
+                `;
+                huntingList.appendChild(huntEl);
+            });
+            
+            // Render Threat Intel
+            const threatIntelList = document.getElementById('threat-intel-list');
+            reportData.threatIntel.forEach(intel => {
+                const intelEl = document.createElement('div');
+                intelEl.className = 'card p-4';
+                intelEl.innerHTML = `
+                    <p class="font-semibold text-sm ${intel.levelClass}">${intel.type}: ${intel.title}</p>
+                    <p class="text-sm text-gray-600 mt-1">${intel.description}</p>
+                `;
+                threatIntelList.appendChild(intelEl);
+            });
+
+            // Render Improvements
+            const improvementList = document.getElementById('improvement-list');
+            reportData.improvements.forEach(imp => {
+                const impEl = document.createElement('div');
+                impEl.className = 'card p-4';
+                impEl.innerHTML = `
+                    <p class="font-semibold text-sm text-teal-800">${imp.id}</p>
+                    <p class="text-sm text-gray-600 mt-1">${imp.description}</p>
+                `;
+                improvementList.appendChild(impEl);
+            });
+
+            // Render Recommendations
+            const recommendationTableBody = document.getElementById('recommendation-table-body');
+            reportData.recommendations.forEach(rec => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b';
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-medium"><span class="px-2 py-1 text-xs font-bold rounded-full ${rec.priorityClass}">${rec.priority}</span></td>
+                    <td class="px-6 py-4">${rec.area}</td>
+                    <td class="px-6 py-4">${rec.detail}</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 text-xs font-semibold rounded-full ${rec.statusClass}">${rec.status}</span></td>
+                `;
+                recommendationTableBody.appendChild(row);
+            });
+
+            // Initial Renders
+            renderIncidents();
+
+            // Navigation scroll
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 80) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    const linkHref = link.getAttribute('href');
+                    if (linkHref && linkHref.includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                       targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+
+
+</body></html>
